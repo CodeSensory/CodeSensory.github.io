@@ -1,12 +1,13 @@
 import { profile } from '../content/profile'
 import { pageCopy } from '../content/pageCopy'
-import type { HomeMetricCopy, ResearchAxisCopy } from '../content/parsePageCopy'
+import type { ResearchAxisCopy } from '../content/parsePageCopy'
 import heroMark from '../assets/hero-mark.png'
 import { SECTION_SHELL } from '../components/layout/sectionShell'
+import { HomeStatusBoard } from '../components/sections/HomeStatusBoard'
 import { GridPanel } from '../components/ui/GridPanel'
 import { PrimaryCta } from '../components/ui/PrimaryCta'
 import { FRAME_TAG, GRID_GUTTER, MACRO_EN } from '../styles/swissClasses'
-import { TEXT_KO_BODY, TEXT_MUTED, TEXT_PROFILE_LINE } from '../styles/textClasses'
+import { TEXT_KO_BODY, TEXT_PROFILE_LINE } from '../styles/textClasses'
 
 const HERO_SPLIT =
   'grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] md:gap-16'
@@ -22,17 +23,17 @@ function formatCardIndex(index: number) {
 
 function ResearchAxisCell({ axis, index }: { axis: ResearchAxisCopy; index: number }) {
   return (
-    <li className="research-axis-card h-full bg-paper-elevated">
-      <div className="axis-rise h-full">
-      <GridPanel className="h-full">
-        <p className="font-sans text-xs font-medium tracking-[0.14em] text-accent">
-          {formatCardIndex(index)}
-        </p>
-        <h3 lang="en" className="mt-4">
-          {axis.title}
-        </h3>
-        <p className={`mt-3 ${TEXT_KO_BODY} text-sm`}>{axis.body}</p>
-      </GridPanel>
+    <li className="h-full bg-paper-elevated">
+      <div data-reveal className="h-full">
+        <GridPanel className="h-full">
+          <p className="font-sans text-xs font-medium tracking-[0.14em] text-accent">
+            {formatCardIndex(index)}
+          </p>
+          <h3 lang="en" className="mt-4">
+            {axis.title}
+          </h3>
+          <p className={`mt-3 ${TEXT_KO_BODY} text-[15px]`}>{axis.body}</p>
+        </GridPanel>
       </div>
     </li>
   )
@@ -40,10 +41,12 @@ function ResearchAxisCell({ axis, index }: { axis: ResearchAxisCopy; index: numb
 
 function HomeHero({
   eyebrow,
+  room,
   tagline,
   affiliation,
 }: {
   eyebrow: string
+  room: string
   tagline: string
   affiliation: string
 }) {
@@ -51,6 +54,9 @@ function HomeHero({
     <div className={HERO_SPLIT}>
       <div className="min-w-0">
         <p className={FRAME_TAG}>[ {eyebrow} ]</p>
+        <p className="mt-2 font-sans text-[12px] font-medium uppercase tracking-[0.14em] text-ink/70">
+          {room}
+        </p>
         <div className="mt-5 inline-block max-w-full">
           <h1 lang="en" className={`text-5xl md:text-6xl ${MACRO_EN}`}>
             {profile.nameEn}
@@ -63,23 +69,6 @@ function HomeHero({
         <p className={`mt-4 ${TEXT_PROFILE_LINE}`}>{affiliation}</p>
       </div>
       <img src={heroMark} alt={pageCopy.home.heroAlt} className={HERO_MARK} />
-    </div>
-  )
-}
-
-function HomeMetrics({ metrics }: { metrics: HomeMetricCopy[] }) {
-  return (
-    <div className="mt-16 border-t border-ink pt-12 md:mt-20">
-      <dl className={`grid grid-cols-2 md:grid-cols-4 ${GRID_GUTTER}`}>
-        {metrics.map((metric) => (
-          <div key={metric.label} className="bg-paper-elevated p-4 md:p-5">
-            <dt className={TEXT_MUTED}>{metric.label}</dt>
-            <dd className="mt-2 whitespace-pre-line break-keep font-sans text-base font-semibold leading-snug tracking-[-0.01em] text-ink md:text-lg">
-              {metric.value}
-            </dd>
-          </div>
-        ))}
-      </dl>
     </div>
   )
 }
@@ -99,7 +88,12 @@ export function HomePage() {
 
   return (
     <section className={`${SECTION_SHELL} border-b border-ink pb-28`}>
-      <HomeHero eyebrow={home.eyebrow} tagline={home.tagline} affiliation={home.affiliation} />
+      <HomeHero
+        eyebrow={home.eyebrow}
+        room={home.room}
+        tagline={home.tagline}
+        affiliation={home.affiliation}
+      />
       <h2 className="mt-16 text-2xl font-bold tracking-tight text-ink md:mt-20">
         {home.researchSectionTitle}
       </h2>
@@ -107,7 +101,7 @@ export function HomePage() {
       <div className="mt-10">
         <PrimaryCta to="/research">{home.researchCta}</PrimaryCta>
       </div>
-      <HomeMetrics metrics={home.metrics} />
+      <HomeStatusBoard metrics={home.metrics} />
     </section>
   )
 }

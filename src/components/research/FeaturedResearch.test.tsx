@@ -9,8 +9,8 @@ const featured = getFeaturedResearchItems()
 describe('FeaturedResearch', () => {
   it('shows the next featured paper', async () => {
     render(<FeaturedResearch items={featured} />)
-    expect(screen.getByRole('heading', { level: 3 })).toHaveTextContent('Color-Encoding')
+    expect(screen.getByRole('heading', { level: 3 })).toHaveTextContent('Green Cue')
     await userEvent.click(screen.getByRole('button', { name: '다음 연구' }))
-    expect(screen.getByRole('heading', { level: 3 })).toHaveTextContent('Self-Supervised')
+    expect(screen.getByRole('heading', { level: 3 })).toHaveTextContent('Color Injected')
   })
 })

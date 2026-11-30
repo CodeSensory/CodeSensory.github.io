@@ -1,14 +1,12 @@
 import type { CSSProperties } from 'react'
 import { profile } from '../../content/profile'
 import { pageCopy } from '../../content/pageCopy'
-import { SECTION_SHELL } from '../layout/sectionShell'
+import { SECTION_READ } from '../layout/sectionShell'
 import { SectionMark } from '../ui/SectionMark'
-import { TEXT_KO_BODY } from '../../styles/textClasses'
-
-const PAGE_HEADING = 'text-3xl font-bold tracking-tight text-ink'
-const LEAD_DELAY_MS = 420
-const LINK_DELAY_MS = 560
-const LINK_STEP_MS = 140
+import { PAGE_TITLE, TEXT_KO_BODY } from '../../styles/textClasses'
+const LEAD_DELAY_MS = 120
+const LINK_DELAY_MS = 200
+const LINK_STEP_MS = 80
 const CONTACT_ROW =
   'contact-register flex w-full flex-col items-start gap-1 py-6 font-sans text-lg font-medium text-ink transition-colors duration-300 hover:text-accent sm:flex-row sm:items-baseline sm:justify-between sm:gap-6'
 
@@ -43,6 +41,17 @@ function ContactLinks() {
           </a>
         </li>
       ))}
+      <li className="border-t border-ink">
+        <p
+          className={CONTACT_ROW}
+          style={revealDelay(LINK_DELAY_MS + CONTACT_LINKS.length * LINK_STEP_MS)}
+        >
+          <span>{pageCopy.contact.labAddressLabel}</span>
+          <span className="max-w-full break-all font-sans text-sm font-normal">
+            {pageCopy.contact.labAddress}
+          </span>
+        </p>
+      </li>
     </ul>
   )
 }
@@ -51,8 +60,8 @@ export function ContactSection() {
   const { contact } = pageCopy
 
   return (
-    <section id="contact" className={SECTION_SHELL}>
-      <SectionMark title={contact.title} className={PAGE_HEADING} drawsOnEnter />
+    <section id="contact" className={SECTION_READ}>
+      <SectionMark as="h1" title={contact.title} className={PAGE_TITLE} drawsOnEnter />
       <p className={`contact-rise mt-8 ${TEXT_KO_BODY}`} style={revealDelay(LEAD_DELAY_MS)}>
         {contact.lead}
       </p>

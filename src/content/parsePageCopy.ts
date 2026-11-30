@@ -28,6 +28,7 @@ export type PageCopy = {
   site: SiteCopy
   home: {
     eyebrow: string
+    room: string
     tagline: string
     affiliation: string
     metrics: HomeMetricCopy[]
@@ -48,10 +49,20 @@ export type PageCopy = {
     nextLabel: string
     featureLabel: string
     implementationLabel: string
+    backToListLabel: string
+    highlightLabel: string
+    backToProjectLabel: string
+    detailLabel: string
+    imageGroupTitle: string
+    languageGroupTitle: string
+    nursingGroupTitle: string
     items: Record<string, ProjectNarrative>
   }
   about: AboutCopy
-  contact: PageLeadCopy
+  contact: PageLeadCopy & {
+    labAddressLabel: string
+    labAddress: string
+  }
   papers: Record<string, PaperNarrative>
 }
 
@@ -105,7 +116,7 @@ function splitPageSections(markdown: string): Map<string, string> {
   return sections
 }
 
-const STATUS_KEYS = ['published', 'accepted', 'submitted', 'draft', 'planned'] as const
+const STATUS_KEYS = ['published', 'accepted', 'submitted', 'draft', 'ongoing', 'researching', 'planned'] as const
 
 function isStatusKey(key: string): key is ResearchStatus {
   return (STATUS_KEYS as readonly string[]).includes(key)
@@ -216,6 +227,7 @@ function parseHome(fields: Map<string, string>): PageCopy['home'] {
   }
   return {
     eyebrow: fieldText(fields, 'eyebrow'),
+    room: fieldText(fields, 'room'),
     tagline: fieldText(fields, 'tagline'),
     affiliation: fieldText(fields, 'affiliation'),
     metrics: parseHomeMetrics(fields.get('metrics') ?? ''),
@@ -223,6 +235,14 @@ function parseHome(fields: Map<string, string>): PageCopy['home'] {
     researchAxes,
     heroAlt: fieldText(fields, 'heroAlt'),
     researchCta: fieldText(fields, 'researchCta'),
+  }
+}
+
+function parseContact(fields: Map<string, string>): PageCopy['contact'] {
+  return {
+    ...parsePageLead(fields),
+    labAddressLabel: fieldText(fields, 'labAddressLabel'),
+    labAddress: fieldText(fields, 'labAddress'),
   }
 }
 
@@ -244,6 +264,13 @@ function parseProjectsSection(projectsBody: string): PageCopy['projects'] {
     nextLabel: fieldText(fields, 'nextLabel'),
     featureLabel: fieldText(fields, 'featureLabel'),
     implementationLabel: fieldText(fields, 'implementationLabel'),
+    backToListLabel: fieldText(fields, 'backToListLabel'),
+    highlightLabel: fieldText(fields, 'highlightLabel'),
+    backToProjectLabel: fieldText(fields, 'backToProjectLabel'),
+    detailLabel: fieldText(fields, 'detailLabel'),
+    imageGroupTitle: fieldText(fields, 'imageGroupTitle'),
+    languageGroupTitle: fieldText(fields, 'languageGroupTitle'),
+    nursingGroupTitle: fieldText(fields, 'nursingGroupTitle'),
     items: parseProjectNarratives(projectsBody),
   }
 }
@@ -270,7 +297,7 @@ export function parsePageCopy(markdown: string): PageCopy {
     publications: parsePublications(splitFields(sections.get('publications')!)),
     projects: parseProjectsSection(projectsBody),
     about: parseAboutCopy(splitFields(sections.get('about')!)),
-    contact: parsePageLead(splitFields(sections.get('contact')!)),
+    contact: parseContact(splitFields(sections.get('contact')!)),
     papers: parsePaperNarratives(papersBody),
   }
 }

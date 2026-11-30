@@ -14,13 +14,13 @@ export function ResearchPage() {
       <PageHeading title={research.title} lead={research.lead} />
       <div className={`${SECTION_SHELL} pt-0`}>
         <FeaturedResearch items={featured} />
-        <h2 className="mt-16 font-sans text-sm uppercase tracking-[0.1em] text-ink">
+        <h2 className="mt-20 font-sans text-xl font-bold tracking-tight text-ink">
           {research.methodsTitle}
         </h2>
-        <ol className="mt-6 space-y-5">
+        <ol className="mt-6 space-y-6 border-l border-ink pl-5">
           {research.howIResearch.map((step, stepIndex) => (
-            <li key={step.slice(0, 16)} className="flex gap-4">
-              <span className="shrink-0 font-sans text-xs uppercase tracking-widest text-ink/45">
+            <li key={step.slice(0, 16)} data-reveal className="flex gap-4">
+              <span className="w-8 shrink-0 pt-1 font-sans text-sm font-semibold tabular-nums text-accent">
                 {String(stepIndex + 1).padStart(2, '0')}
               </span>
               <p className={`min-w-0 flex-1 ${TEXT_KO_BODY}`}>{step}</p>

@@ -1,6 +1,6 @@
 import { projectItems } from '../../content/projectCatalog'
 import { SECTION_SHELL } from '../layout/sectionShell'
-import { FeaturedProject } from './FeaturedProject'
+import { ProjectList } from './ProjectList'
 
 const sortedProjects = [...projectItems].sort(
   (a, b) => a.featuredOrder - b.featuredOrder,
@@ -9,7 +9,7 @@ const sortedProjects = [...projectItems].sort(
 export function ProjectSection() {
   return (
     <section id="projects" className={`${SECTION_SHELL} pt-0`}>
-      <FeaturedProject items={sortedProjects} />
+      <ProjectList items={sortedProjects} />
     </section>
   )
 }

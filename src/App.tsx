@@ -5,9 +5,12 @@ import { SiteFooter } from './components/layout/SiteFooter'
 import { SiteHeader } from './components/layout/SiteHeader'
 import { SkipLink } from './components/layout/SkipLink'
 import { SwissBackdrop } from './components/layout/SwissBackdrop'
+import { PageTransition } from './components/motion/PageTransition'
 import { AboutPage } from './pages/AboutPage'
 import { ContactPage } from './pages/ContactPage'
 import { HomePage } from './pages/HomePage'
+import { ProjectDetailPage } from './pages/ProjectDetailPage'
+import { ProjectHighlightPage } from './pages/ProjectHighlightPage'
 import { ProjectsPage } from './pages/ProjectsPage'
 import { PublicationDetailPage } from './pages/PublicationDetailPage'
 import { PublicationsPage } from './pages/PublicationsPage'
@@ -31,16 +34,20 @@ export default function App() {
         <LabMetaStrip />
         <SiteHeader />
         <main id="main" className="min-w-0">
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/research" element={<ResearchPage />} />
-            <Route path="/publications" element={<PublicationsPage />} />
-            <Route path="/publications/:publicationId" element={<PublicationDetailPage />} />
-            <Route path="/projects" element={<ProjectsPage />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/contact" element={<ContactPage />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
+          <PageTransition>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/research" element={<ResearchPage />} />
+              <Route path="/publications" element={<PublicationsPage />} />
+              <Route path="/publications/:publicationId" element={<PublicationDetailPage />} />
+              <Route path="/projects" element={<ProjectsPage />} />
+              <Route path="/projects/:projectId" element={<ProjectDetailPage />} />
+              <Route path="/projects/:projectId/highlight" element={<ProjectHighlightPage />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </PageTransition>
         </main>
         <SiteFooter />
       </div>

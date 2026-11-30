@@ -1,51 +1,31 @@
-import type { CSSProperties } from 'react'
 import { pageCopy } from '../../content/pageCopy'
 import { SECTION_READ } from '../layout/sectionShell'
+import { ProseLines } from '../ui/ProseLines'
 import { SectionMark } from '../ui/SectionMark'
-import { TEXT_KO_BODY } from '../../styles/textClasses'
+import { PAGE_TITLE, TEXT_KO_BODY, TEXT_KO_READ } from '../../styles/textClasses'
 
-const PAGE_HEADING = 'text-3xl font-bold tracking-tight text-ink'
-
-const INTRO_REVEAL_MS = 420
-const CHIP_REVEAL_STEP_MS = 55
-const STEP_REVEAL_MS = 110
 const SUBHEAD = 'font-sans text-lg font-bold normal-case tracking-tight text-ink'
 const ABOUT_CHIP =
   'border border-ink bg-paper-elevated px-3 py-1.5 font-sans text-sm font-medium leading-snug text-ink'
 const STEP_INDEX = 'w-8 shrink-0 pt-1 font-sans text-sm font-semibold tabular-nums text-accent'
 
-function revealDelay(delayMs: number) {
-  return { '--reveal-delay': `${delayMs}ms` } as CSSProperties
-}
-
 function IntroParagraphs({ paragraphs }: { paragraphs: string[] }) {
   return (
-    <div className={`mt-8 space-y-6 ${TEXT_KO_BODY}`}>
-      {paragraphs.map((paragraph, paragraphIndex) => (
-        <p
-          key={paragraph.slice(0, 24)}
-          data-reveal
-          className="text-pretty"
-          style={revealDelay(INTRO_REVEAL_MS + paragraphIndex * STEP_REVEAL_MS)}
-        >
-          {paragraph}
-        </p>
+    <div className={`mt-8 space-y-6 ${TEXT_KO_READ}`}>
+      {paragraphs.map((paragraph) => (
+        <div key={paragraph.slice(0, 24)} data-reveal className="text-pretty">
+          <ProseLines text={paragraph} />
+        </div>
       ))}
     </div>
   )
 }
 
-function KeywordList({ keywords, delayStart }: { keywords: string[]; delayStart: number }) {
+function KeywordList({ keywords }: { keywords: string[] }) {
   return (
-    <ul className="mt-4 flex flex-wrap gap-2.5">
-      {keywords.map((keyword, keywordIndex) => (
-        <li
-          key={keyword}
-          lang={keyword.includes(' ') ? 'en' : undefined}
-          data-reveal
-          style={revealDelay(delayStart + keywordIndex * CHIP_REVEAL_STEP_MS)}
-          className={ABOUT_CHIP}
-        >
+    <ul data-reveal className="mt-4 flex flex-wrap gap-2.5">
+      {keywords.map((keyword) => (
+        <li key={keyword} lang={keyword.includes(' ') ? 'en' : undefined} className={ABOUT_CHIP}>
           {keyword}
         </li>
       ))}
@@ -53,17 +33,11 @@ function KeywordList({ keywords, delayStart }: { keywords: string[]; delayStart:
   )
 }
 
-function SkillList({ skills, delayStart }: { skills: string[]; delayStart: number }) {
+function SkillList({ skills }: { skills: string[] }) {
   return (
-    <ul className="mt-4 flex flex-wrap gap-2.5">
-      {skills.map((skill, skillIndex) => (
-        <li
-          key={skill}
-          lang="en"
-          data-reveal
-          style={revealDelay(delayStart + skillIndex * CHIP_REVEAL_STEP_MS)}
-          className={ABOUT_CHIP}
-        >
+    <ul data-reveal className="mt-4 flex flex-wrap gap-2.5">
+      {skills.map((skill) => (
+        <li key={skill} lang="en" className={ABOUT_CHIP}>
           {skill}
         </li>
       ))}
@@ -71,16 +45,11 @@ function SkillList({ skills, delayStart }: { skills: string[]; delayStart: numbe
   )
 }
 
-function MethodList({ steps, delayStart }: { steps: string[]; delayStart: number }) {
+function MethodList({ steps }: { steps: string[] }) {
   return (
     <ol className="mt-6 space-y-8 border-l border-ink pl-5">
       {steps.map((step, stepIndex) => (
-        <li
-          key={step.slice(0, 20)}
-          data-reveal
-          style={revealDelay(delayStart + stepIndex * STEP_REVEAL_MS)}
-          className="flex gap-4"
-        >
+        <li key={step.slice(0, 20)} data-reveal className="flex gap-4">
           <span className={STEP_INDEX}>{String(stepIndex + 1).padStart(2, '0')}</span>
           <p className={`min-w-0 flex-1 text-pretty ${TEXT_KO_BODY}`}>{step}</p>
         </li>
@@ -91,24 +60,22 @@ function MethodList({ steps, delayStart }: { steps: string[]; delayStart: number
 
 export function AboutSection() {
   const { about } = pageCopy
-  const skillDelay = INTRO_REVEAL_MS + about.keywords.length * CHIP_REVEAL_STEP_MS
-  const methodDelay = skillDelay + about.skills.length * CHIP_REVEAL_STEP_MS
 
   return (
     <section id="about" className={SECTION_READ}>
-      <SectionMark title={about.sectionTitle} className={PAGE_HEADING} drawsOnEnter />
+      <SectionMark as="h1" title={about.sectionTitle} className={PAGE_TITLE} drawsOnEnter />
       <IntroParagraphs paragraphs={about.paragraphs} />
       <div className="mt-14">
         <h3 className={SUBHEAD}>{about.keywordsTitle}</h3>
-        <KeywordList keywords={about.keywords} delayStart={INTRO_REVEAL_MS} />
+        <KeywordList keywords={about.keywords} />
       </div>
       <div className="mt-10">
         <h3 lang="en" className={SUBHEAD}>{about.skillsTitle}</h3>
-        <SkillList skills={about.skills} delayStart={skillDelay} />
+        <SkillList skills={about.skills} />
       </div>
       <div className="mt-14">
         <h3 lang="en" className={SUBHEAD}>{about.methodsTitle}</h3>
-        <MethodList steps={about.howIResearch} delayStart={methodDelay} />
+        <MethodList steps={about.howIResearch} />
       </div>
     </section>
   )

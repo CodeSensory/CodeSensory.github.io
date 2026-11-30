@@ -2,7 +2,7 @@
 
 @theme {
   --font-sans: 'IBM Plex Sans KR', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'Times New Roman', Times, serif;
+  --font-serif: 'IBM Plex Serif', 'Times New Roman', Times, serif;
   --font-macro: 'Archivo Black', 'Noto Sans KR', ui-sans-serif, sans-serif;
   --color-ink: #050505;
   --color-paper: #eae8e3;
@@ -13,6 +13,7 @@
 
 html {
   scrollbar-gutter: stable;
+  scroll-padding-top: 5rem;
 }
 
 body {

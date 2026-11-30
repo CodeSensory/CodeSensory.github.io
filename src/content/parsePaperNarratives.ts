@@ -10,13 +10,16 @@ export type PaperNarrative = {
   abstract: string
   keywords: string
   summary: string
+  contribution: string
+  field: string
+  fieldNote: string
   status: ResearchStatus
   featuredOrder: number | null
   links: ContentLink[]
   showBestPaper: boolean
 }
 
-const STATUS_KEYS = ['published', 'accepted', 'submitted', 'draft', 'planned'] as const
+const STATUS_KEYS = ['published', 'accepted', 'submitted', 'draft', 'ongoing', 'researching', 'planned'] as const
 const BEST_PAPER_MARK = '예'
 const HORIZONTAL_RULE_LINE = /^---\s*$/
 
@@ -86,6 +89,9 @@ function parsePaperBody(id: string, block: string): PaperNarrative {
     abstract: formatMdField(fields.get('abstract') ?? ''),
     keywords: formatMdField(fields.get('keywords') ?? ''),
     summary: formatMdField(fields.get('summary') ?? ''),
+    contribution: formatMdField(fields.get('contribution') ?? ''),
+    field: formatMdField(fields.get('field') ?? ''),
+    fieldNote: formatMdField(fields.get('fieldNote') ?? ''),
     status: parseStatus(requiredText(fields, 'status', id), id),
     featuredOrder: parseFeaturedOrder(fields.get('featured'), id),
     links: parseLinkLines(fields.get('links') ?? '', `논문 "${id}"`),

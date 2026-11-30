@@ -1,4 +1,3 @@
-import type { CSSProperties } from 'react'
 import { pageCopy } from '../../content/pageCopy'
 import type { AboutTimelineEntry } from '../../content/parseAboutCopy'
 import { SECTION_READ } from '../layout/sectionShell'
@@ -14,11 +13,6 @@ const ENTRY_DETAIL =
   'mt-3 whitespace-pre-line font-sans text-sm leading-relaxed tabular-nums text-ink'
 const PAGE_HEADING = 'text-3xl font-bold tracking-tight text-ink'
 const EDUCATION_HEADING = 'text-2xl font-bold tracking-tight text-ink'
-const REGISTER_STEP_MS = 80
-
-function registerDelay(index: number) {
-  return { '--reveal-delay': `${index * REGISTER_STEP_MS}ms` } as CSSProperties
-}
 
 function isOpenPeriod(period: string) {
   return OPEN_PERIOD_MARKERS.some((marker) => period.includes(marker))
@@ -43,11 +37,7 @@ function CareerRegister({ entries }: { entries: AboutTimelineEntry[] }) {
   return (
     <ol className="mt-8 border-y border-ink">
       {entries.map((entry, entryIndex) => (
-        <li
-          key={entry.period + entry.body}
-          data-reveal="register"
-          style={registerDelay(entryIndex)}
-        >
+        <li key={entry.period + entry.body} data-reveal="register">
           <div
             className={`register-sheet grid gap-2 border-t border-ink py-6 ${PERIOD_RAIL} ${entryIndex === 0 ? 'border-t-0' : ''}`}
           >

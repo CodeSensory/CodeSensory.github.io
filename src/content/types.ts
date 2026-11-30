@@ -3,6 +3,8 @@ export type ResearchStatus =
   | 'accepted'
   | 'submitted'
   | 'draft'
+  | 'ongoing'
+  | 'researching'
   | 'planned'
 
 export type ContentLink = {
@@ -23,6 +25,12 @@ export type ResearchItem = {
   keywords: string
   /** 논문 상세·목록용 연구 소개(한국어) */
   summary: string
+  /** 제목 아래 기여. 없으면 빈 문자열 */
+  contribution: string
+  /** 목록 왼쪽 세로 축. 없으면 빈 문자열 */
+  field: string
+  /** 분야 옆 짧은 설명. 없으면 빈 문자열 */
+  fieldNote: string
   featured: boolean
   featuredOrder: number | null
   links: ContentLink[]
@@ -34,6 +42,12 @@ export type ProjectHighlight = {
   implementation: string
 }
 
+export type ProjectBlock =
+  | { kind: 'heading'; text: string }
+  | { kind: 'paragraph'; text: string }
+  | { kind: 'figure'; src: string; alt: string; caption: string }
+  | { kind: 'table'; headers: string[]; rows: string[][] }
+
 export type ProjectItem = {
   id: string
   title: string
@@ -42,6 +56,8 @@ export type ProjectItem = {
   summary: string
   stack: string[]
   highlights: ProjectHighlight[]
+  /** 하이라이트 원고. 있으면 기능 목록 대신 이 본문을 보여 준다. */
+  article?: ProjectBlock[]
   featuredOrder: number
   links: ContentLink[]
 }

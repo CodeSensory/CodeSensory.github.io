@@ -19,6 +19,13 @@ const PAGE_FIELDS = new Set([
   'nextLabel',
   'featureLabel',
   'implementationLabel',
+  'backToListLabel',
+  'highlightLabel',
+  'backToProjectLabel',
+  'detailLabel',
+  'imageGroupTitle',
+  'languageGroupTitle',
+  'nursingGroupTitle',
 ])
 
 function fieldMap(block: string): Map<string, string> {

@@ -17,9 +17,9 @@ export const labNews: LabNewsItem[] = [
   {
     id: 'ksmi-2026',
     date: '2026',
-    category: '투고',
-    title: '한국의료정보학회 추계학술대회 심사 중',
-    body: '웨어러블 시계열 CNN의 colormap shortcut을 공개 데이터로 감사한 원고가 심사 중입니다.',
+    category: '학회',
+    title: '대한의료정보학회 2026 추계 구술발표 확정',
+    body: '웨어러블 시계열 CNN의 colormap shortcut을 공개 데이터로 감사한 연구가 자유연제 발표 세션 구술발표로 확정되었습니다.',
   },
   {
     id: 'cbm-draft',

@@ -12,6 +12,9 @@ function toResearchItem(id: string, paper: (typeof pageCopy.papers)[string]): Re
     abstract: paper.abstract,
     keywords: paper.keywords,
     summary: paper.summary,
+    contribution: paper.contribution,
+    field: paper.field,
+    fieldNote: paper.fieldNote,
     featured: paper.featuredOrder !== null,
     featuredOrder: paper.featuredOrder,
     links: paper.links,
@@ -35,12 +38,6 @@ export function getFeaturedResearchItems(): ResearchItem[] {
 
 export function getListedPublications(): ResearchItem[] {
   return [...researchItems]
-    .filter((item) => item.status !== 'planned')
-    .sort((a, b) => b.year - a.year)
-}
-
-export function getPlannedPublications(): ResearchItem[] {
-  return researchItems
-    .filter((item) => item.status === 'planned')
+    .filter((item) => item.status !== 'planned' && item.status !== 'ongoing' && item.status !== 'researching')
     .sort((a, b) => b.year - a.year)
 }

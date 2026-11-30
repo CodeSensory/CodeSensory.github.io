@@ -3,7 +3,7 @@ const DRAWN_RULE = 'mt-3 w-full bg-rule animate-rule-draw'
 
 type SectionMarkProps = {
   title: string
-  as?: 'h2' | 'h3'
+  as?: 'h1' | 'h2' | 'h3'
   className: string
   drawsOnEnter?: boolean
 }
